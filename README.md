@@ -1,7 +1,6 @@
 # LLM-Gemini-Demo
 This is a POC work for showing how to integrate Gemini model using API and send propts to do communication 
 
-
 # Research Article Summarizer and Q/A
 
 A Jupyter Notebook application that uses Google's Gemini AI to summarize research articles and maintain conversational context for follow-up questions.
@@ -52,7 +51,11 @@ The notebook is organized into sequential cells:
 Set your Gemini API key with validation:
 ```python
 GEMENI_API_KEY = "your-api-key-here"
-# Validates that the key is not null or empty
+# Validate API key
+if not GEMENI_API_KEY or GEMENI_API_KEY.strip() == "":
+    raise ValueError("ERROR: GEMENI_API_KEY is null or empty. Please provide a valid API key.")
+
+print("API Key validated successfully.")
 ```
 
 ### 3. Initialize Client
@@ -75,12 +78,19 @@ def ask_gemini(prompt, conversation_history=conversation, model_name="gemini-2.0
 ### 5. Run Sequential Prompts
 Execute cells in order to see the conversation flow:
 
+#### Example 1: AI Technology Article
+
 **First Prompt** - Summarize an article:
 ```python
+## Example 1: AI Technology Article
 prompt1 = """Summarize this paragraph:
-"Artificial intelligence (AI) has become a transformative force..."
+"Artificial intelligence (AI) has become a transformative force across industries, enabling automation,
+predictive analytics, and intelligent decision-making. Rapid advancements in deep learning and
+natural language processing have enhanced systems for image recognition, speech understanding,
+and text generation. However, challenges related to data privacy, bias, and model transparency persist."
 """
 summary1 = ask_gemini(prompt1)
+print("\nGemini Response 1:")
 print(textwrap.fill(summary1, width=80))
 ```
 
@@ -88,6 +98,7 @@ print(textwrap.fill(summary1, width=80))
 ```python
 prompt2 = "Now extract the three main points from the summary you just provided."
 key_points = ask_gemini(prompt2)
+print("\nGemini Response 2:")
 print(textwrap.fill(key_points, width=80))
 ```
 
@@ -95,7 +106,44 @@ print(textwrap.fill(key_points, width=80))
 ```python
 prompt3 = "Combine everything into a concise two-sentence summary."
 final_summary = ask_gemini(prompt3)
+print("\nGemini Response 3:")
 print(textwrap.fill(final_summary, width=80))
+```
+
+#### Example 2: Climate Change Research
+
+**Fourth Prompt** - Summarize climate change article:
+```python
+## Example 2: Climate Change Research
+prompt4 = """Summarize this paragraph:
+"Climate change represents one of the most significant challenges facing humanity 
+in the 21st century. Rising global temperatures have led to increased frequency of 
+extreme weather events, melting polar ice caps, and rising sea levels threatening 
+coastal communities. Scientific consensus indicates that human activities, 
+particularly greenhouse gas emissions from fossil fuel combustion, are the primary 
+drivers of these changes. Mitigation strategies include transitioning to renewable 
+energy sources, improving energy efficiency, and implementing carbon capture 
+technologies."
+"""
+final_summary = ask_gemini(prompt4)
+print("\nGemini Response 4:")
+print(textwrap.fill(final_summary, width=80))
+```
+
+**Fifth Prompt** - Extract key points:
+```python
+prompt5 = "Now extract the three main points from the summary you just provided."
+key_points = ask_gemini(prompt5)
+print("\nGemini Response 5:")
+print(textwrap.fill(key_points, width=80))
+```
+
+**Sixth Prompt** - Create final summary:
+```python
+prompt6 = "Combine everything into a concise two-sentence summary."
+key_points = ask_gemini(prompt6)
+print("\nGemini Response 6:")
+print(textwrap.fill(key_points, width=80))
 ```
 
 ## How It Works
@@ -123,8 +171,9 @@ A4/
 ## Error Handling
 
 The notebook includes validation to ensure:
-- API key is not null or empty
+- API key is not null or empty (raises `ValueError` with descriptive message)
 - Proper error messages for missing configuration
+- API key validation on startup with success confirmation
 
 ## Customization
 
@@ -135,6 +184,7 @@ You can modify:
 
 ## Example Output
 
+### Example 1: AI Technology Article
 ```
 Gemini Response 1:
 AI is revolutionizing industries through automation and intelligent systems,
@@ -152,6 +202,26 @@ deep learning and NLP, but challenges around privacy, bias, and transparency
 need to be addressed.
 ```
 
+### Example 2: Climate Change Research
+```
+Gemini Response 4:
+Climate change, driven by human greenhouse gas emissions, poses a major 21st-
+century challenge through extreme weather, melting ice caps, and rising sea
+levels. Mitigation requires renewable energy adoption, energy efficiency
+improvements, and carbon capture technologies.
+
+Gemini Response 5:
+1. Human greenhouse gas emissions are the primary driver of climate change
+2. Climate impacts include extreme weather, melting ice caps, and rising sea levels
+3. Solutions involve renewable energy, efficiency improvements, and carbon capture
+
+Gemini Response 6:
+Climate change, driven by human greenhouse gas emissions, causes extreme weather
+and rising sea levels that threaten global communities. Addressing this requires
+transitioning to renewable energy, improving efficiency, and deploying carbon
+capture technologies.
+```
+
 ## Troubleshooting
 
 **API Key Error**: If you see "GEMENI_API_KEY is null or empty", ensure you've set a valid API key in cell 2
@@ -159,14 +229,6 @@ need to be addressed.
 **Import Error**: If `google.genai` fails to import, run the installation cell again
 
 **Network Error**: Check your internet connection and verify your API key is active
-
-## License
-
-This project is for educational purposes.
-
-## Contributing
-
-Feel free to submit issues or pull requests for improvements.
 
 ## Acknowledgments
 
