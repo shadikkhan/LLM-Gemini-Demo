@@ -1,6 +1,11 @@
+# LLM-Gemini-Demo
+This is a POC work for showing how to integrate Gemini model using API and send propts to do communication 
+
 # Research Article Summarizer and Q/A
 
 A Jupyter Notebook application that uses Google's Gemini AI to summarize research articles and maintain conversational context for follow-up questions.
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/shadikkhan/LLM-Gemini-Demo/HEAD?urlpath=%2Fdoc%2Ftree%2Fresearch_article_summarizer.ipynb)
 
 ## Features
 
