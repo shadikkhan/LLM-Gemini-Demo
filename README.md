@@ -1,6 +1,3 @@
-# LLM-Gemini-Demo
-This is a POC work for showing how to integrate Gemini model using API and send propts to do communication 
-
 # Research Article Summarizer and Q/A
 
 A Jupyter Notebook application that uses Google's Gemini AI to summarize research articles and maintain conversational context for follow-up questions.
@@ -23,6 +20,11 @@ A Jupyter Notebook application that uses Google's Gemini AI to summarize researc
 1. Clone this repository or download the notebook file
 
 2. Install required dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+Or install directly:
 ```bash
 pip install -q -U google-genai
 ```
@@ -165,61 +167,9 @@ print(textwrap.fill(key_points, width=80))
 ```
 A4/
 ├── research_article_summarizer.ipynb  # Main notebook
-└── README.md                          # This file
-```
-
-## Error Handling
-
-The notebook includes validation to ensure:
-- API key is not null or empty (raises `ValueError` with descriptive message)
-- Proper error messages for missing configuration
-- API key validation on startup with success confirmation
-
-## Customization
-
-You can modify:
-- **Model name**: Change `model_name` parameter in `ask_gemini()` function
-- **Text width**: Adjust `width` parameter in `textwrap.fill()` calls
-- **Prompts**: Customize the example prompts to suit your research needs
-
-## Example Output
-
-### Example 1: AI Technology Article
-```
-Gemini Response 1:
-AI is revolutionizing industries through automation and intelligent systems,
-driven by advances in deep learning and NLP. However, issues like data
-privacy, bias, and transparency remain significant challenges.
-
-Gemini Response 2:
-1. AI enables automation and intelligent decision-making across industries
-2. Deep learning and NLP have advanced image, speech, and text capabilities
-3. Challenges persist in data privacy, bias, and model transparency
-
-Gemini Response 3:
-AI has transformed industries through automation and advanced capabilities in
-deep learning and NLP, but challenges around privacy, bias, and transparency
-need to be addressed.
-```
-
-### Example 2: Climate Change Research
-```
-Gemini Response 4:
-Climate change, driven by human greenhouse gas emissions, poses a major 21st-
-century challenge through extreme weather, melting ice caps, and rising sea
-levels. Mitigation requires renewable energy adoption, energy efficiency
-improvements, and carbon capture technologies.
-
-Gemini Response 5:
-1. Human greenhouse gas emissions are the primary driver of climate change
-2. Climate impacts include extreme weather, melting ice caps, and rising sea levels
-3. Solutions involve renewable energy, efficiency improvements, and carbon capture
-
-Gemini Response 6:
-Climate change, driven by human greenhouse gas emissions, causes extreme weather
-and rising sea levels that threaten global communities. Addressing this requires
-transitioning to renewable energy, improving efficiency, and deploying carbon
-capture technologies.
+├── requirements.txt                   # Python dependencies
+├── README.md                          # This file
+└── APPLICATION_ANALYSIS.md            # Detailed analysis and evaluation
 ```
 
 ## Troubleshooting
